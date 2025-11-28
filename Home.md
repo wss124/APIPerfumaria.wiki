@@ -1,4 +1,4 @@
-# 📘 DOCUMENTO DE CASOS DE TESTE DE INTERFACE – IZZIORDER
+# DOCUMENTO DE CASOS DE TESTE DE INTERFACE – IZZIORDER
 
 **Módulo:** Menu / Cardápio  
 **Tecnologia:** Playwright
@@ -25,41 +25,45 @@
 2. Preencher **Nome**: `Pizza Teste`.  
 3. Preencher **Descrição**: `Pizza de teste criada automaticamente`.  
 4. Preencher **Preço**: `35.90`.  
-5. Selecionar a primeira categoria disponível.  
+5. Selecionar **Categoria**.  
 6. Clicar em **Salvar**.  
 
 **Resultado esperado:**  
-- Item aparece na lista com nome `Pizza Teste` e preço `R$ 35,90`.
+- Item é criado e aparece na lista com nome `Pizza Teste` e preço `R$ 35,90`; mensagem `Item adicionado com sucesso`
 
 ---
 
 ### CT-M002 — Adicionar Item com Preço Inteiro  
-**Tipo:** Positivo  
+**Tipo:** Positivo 
+**Pré-condições:** Usuário autenticado e página `/auth/menu` carregada.   
 
 **Passos:** 
 1. Clicar em: **Adicionar Item**. 
-1. Preencher **Nome**: `Água Mineral`.  
-2. Preencher **Descrição**: `Água sem gás 500ml`.  
-3. Preencher **Preço**: `4`.  
-4. Selecionar categoria.  
-5. Clicar em **Salvar**.  
+2. Preencher **Nome**: `Água Mineral`.  
+3. Preencher **Descrição**: `Água sem gás 500ml`.  
+4. Preencher **Preço**: `4`.  
+5. Selecionar categoria.  
+6. Clicar em **Salvar**.  
 
-**Resultado esperado:** Item aparece com preço `R$ 4,00`.
+**Resultado esperado:** 
+Item é criado e aparece na lista com preço `R$ 4,00`; mensagem `Item adicionado com sucesso`
 
 ---
 
 ### CT-M003 — Adicionar Item com Preço Mínimo (R$ 0,01)  
-**Tipo:** Positivo  
+**Tipo:** Positivo
+**Pré-condições:** Usuário autenticado e página `/auth/menu` carregada.    
 
 **Passos:**
 1. Clicar em: **Adicionar Item**.  
-1. Preencher **Nome**: `Item Promocional`.  
-2. Preencher **Descrição**: `Item com preço simbólico`.  
-3. Preencher **Preço**: `0.01`.  
-4. Selecionar categoria.  
-5. Clicar em **Salvar**.  
+2. Preencher **Nome**: `Item Promocional`.  
+3. Preencher **Descrição**: `Item com preço simbólico`.  
+4. Preencher **Preço**: `0.01`.  
+5. Selecionar categoria.  
+6. Clicar em **Salvar**.  
 
-**Resultado esperado:** Item criado com preço `R$ 0,01`.
+**Resultado esperado:** 
+Item é criado e aparece na lista com preço `R$ 0,01`; mensagem `Item adicionado com sucesso`
 
 ---
 
@@ -68,97 +72,121 @@
 **Arquivo:** `add-item-negative.spec.ts`
 
 ### CT-M004 — Nome com Menos de 3 Caracteres  
-**Tipo:** Negativo  
+**Tipo:** Negativo 
+**Pré-condições:** Usuário autenticado e página `/auth/menu` carregada.   
 
 **Passos:** 
 1. Clicar em: **Adicionar Item**.   
 2. Preencher **Nome**: `Ab`.  
-3. Preencher **Descrição**.
-4. Preencher **Preço**. 
-5. Selecionar categoria.  
-4. Clicar em **Salvar**.  
+3. Preencher **Descrição**: `Descrição válida`
+4. Preencher **Preço**.`25.00` 
+5. Selecionar **Categoria**.  
+6. Clicar em **Salvar**.  
 
-**Resultado esperado:** Falha na validação; modal permanece aberto.
+**Resultado esperado:** 
+Falha na criação do **Item**; modal permanece aberto; mensagem: `Erro: o nome deve ter pelo menos 3 caracteres`
 
 ---
 
 ### CT-M005 — Nome Vazio  
-**Tipo:** Negativo  
+**Tipo:** Negativo 
+**Pré-condições:** Usuário autenticado e página `/auth/menu` carregada.   
 
 **Passos:**  
 1. Clicar em: **Adicionar Item**.  
-2. Deixar nome vazio.  
-3. Preencher **Descrição**.
-4. Preencher **Preço**. 
-4. Salvar.  
+2. Deixar **Nome** vazio.  
+3. Preencher **Descrição**: `Descrição válida`
+4. Preencher **Preço**: `25.00`
+5. Seleciona **Categoria**. 
+6. Clicar em **Salvar**.  
 
-**Resultado esperado:** Erro indicando que o nome é obrigatório.
+**Resultado esperado:** 
+Falha na criação do **Item**; modal permanece aberto; mensagem: `Erro: o nome deve ter pelo menos 3 caracteres`
 
 ---
 
 ### CT-M006 — Descrição Vazia  
-**Tipo:** Negativo  
+**Tipo:** Negativo 
+**Pré-condições:** Usuário autenticado e página `/auth/menu` carregada.   
 
-**Passos:**  
-1. Nome válido.  
-2. Deixar descrição vazia.  
-3. Preço e categoria válidos.  
-4. Salvar.  
+**Passos:** 
+1. Clicar em: **Adicionar Item**. 
+2. Preencher **Nome**: `Item Válido`  
+3. Deixar descrição vazia.  
+4. Preencher **Preço**: `25.00`
+5. Seleciona **Categoria**.  
+6. Clicar em **Salvar**. 
 
-**Resultado esperado:** Erro informando que a descrição é obrigatória.
+**Resultado esperado:** 
+Falha na criação do **Item**; modal permanece aberto; mensagem: `Erro: a descrição deve ter pelo menos 3 caracteres`
 
 ---
 
 ### CT-M007 — Descrição com Menos de 3 Caracteres  
-**Tipo:** Negativo  
+**Tipo:** Negativo 
+**Pré-condições:** Usuário autenticado e página `/auth/menu` carregada.   
 
-**Passos:**  
-1. Nome válido.  
-2. Descrição: `De`.  
-3. Preço e categoria válidos.  
-4. Salvar.  
+**Passos:**
+1. Clicar em: **Adicionar Item**.  
+2. Preencher **Nome**: `Item Válido`  
+3. Preencher **Descrição**: `De`.  
+4. Preencher **Preço**: `25.00`
+5. Seleciona **Categoria**.   
+6. Clicar em **Salvar**.  
 
-**Resultado esperado:** Erro indicando que a descrição deve ter no mínimo 3 caracteres.
+**Resultado esperado:** 
+Falha na criação do **Item**; modal permanece aberto; mensagem: `Erro: a descrição deve ter pelo menos 3 caracteres`
 
 ---
 
 ### CT-M008 — Preço Zero  
 **Tipo:** Negativo  
+**Pré-condições:** Usuário autenticado e página `/auth/menu` carregada.  
 
-**Passos:**  
-1. Nome válido.  
-2. Preço: `0`.  
-3. Selecionar categoria.  
-4. Salvar.  
+**Passos:**
+1. Clicar em: **Adicionar Item**.  
+2. Preencher **Nome**: `Item com Preço Zero`
+3. Preencher **Descrição**: `Descrição válida` 
+4. Preencher **Preço**: `0`.  
+5. Selecionar **Categoria**.  
+6. Clicar em **Salvar**.  
 
-**Resultado esperado:** `Preço deve ser maior que zero`.
+**Resultado esperado:** 
+Falha na criação do **Item**; modal permanece aberto; mensagem: `Erro: o preço deve ser maior que zero`
 
 ---
 
 ### CT-M009 — Preço Negativo  
-**Tipo:** Negativo  
+**Tipo:** Negativo 
+**Pré-condições:** Usuário autenticado e página `/auth/menu` carregada.   
 
-**Passos:**  
-1. Nome válido.  
-2. Preço: `-10`.  
-3. Selecionar categoria.  
-4. Salvar.  
+**Passos:**
+1. Clicar em: **Adicionar Item**.   
+2. Preencher **Nome**: `Item com Preço Negativo`
+3. Preencher **Descrição**: `Descrição válida`   
+4. Preencher **Preço**: `-10`.  
+5. Selecionar **Categoria**.  
+6. Clicar em **Salvar**.  
 
-**Resultado esperado:** Mensagem de erro: `Preço deve ser maior que zero`.
+**Resultado esperado:** 
+Falha na criação do **Item**; modal permanece aberto; mensagem: `Erro: o preço deve ser maior que zero`
 
 ---
 
 ### CT-M010 — Sem Categoria Selecionada  
-**Tipo:** Negativo  
+**Tipo:** Negativo
+**Pré-condições:** Usuário autenticado e página `/auth/menu` carregada.    
 
-**Passos:**  
-1. Nome válido.  
-2. Descrição válida.  
-3. Preço válido.  
-4. Não selecionar categoria.  
-5. Salvar.  
+**Passos:** 
+1. Clicar em: **Adicionar Item**.  
+2. Preencher **Nome**: `Item Sem Categoria`  
+3. Preencher **Descrição**:`Descrição válida`  
+4. Preencher **Preço**: `30.00`
+5. Não selecionar **Categoria**.  
+6. Clicar em **Salvar**.  
 
-**Resultado esperado:** Sistema informa que a categoria é obrigatória.
+**Resultado esperado:** 
+Falha na criação do **Item**; modal permanece aberto; mensagem: `Erro: a categoria é obrigatória`
 
 ---
 
@@ -168,37 +196,43 @@
 
 ### CT-M011 — Editar com Nome Vazio  
 **Tipo:** Negativo  
+**Pré-condições:** Usuário autenticado - página `/auth/menu` carregada - Já ter um Item criado. 
 
 **Passos:**  
-1. Abrir modal de edição.  
-2. Apagar nome.  
-3. Salvar.  
+1. Clicar no botão de **Edição**.  
+2. Apagar o nome do **Item**.  
+3. Clicar em **Salvar**.  
 
-**Resultado esperado:** Erro: nome obrigatório.
+**Resultado esperado:** 
+Falha na edição do **Item**; modal permanece aberto; mensagem: `Erro: o nome deve ter pelo menos 3 caracteres`
 
 ---
 
 ### CT-M012 — Editar com Nome Menor que 3 Caracteres  
-**Tipo:** Negativo  
+**Tipo:** Negativo 
+**Pré-condições:** Usuário autenticado - página `/auth/menu` carregada - Já ter um Item criado.  
 
 **Passos:**  
-1. Abrir edição.  
-2. Nome: `Ab`.  
-3. Salvar.  
+1. Clicar no botão de **Edição**.  
+2. Editar o campo **Nome**: `Ab`.  
+3. Clicar em **Salvar**.  
 
-**Resultado esperado:** Falha; modal permanece aberto; erro exibido.
+**Resultado esperado:** 
+Falha na edição do **Item**; modal permanece aberto; mensagem: `Erro: o nome deve ter pelo menos 3 caracteres`
 
 ---
 
 ### CT-M013 — Editar com Preço Negativo  
-**Tipo:** Negativo  
+**Tipo:** Negativo 
+**Pré-condições:** Usuário autenticado - página `/auth/menu` carregada - Já ter um Item criado.  
 
 **Passos:**  
-1. Abrir edição.  
-2. Preço: `-5`.  
-3. Salvar.  
+1. Clicar no botão de **Edição**.  
+2. Editar o **Preço**: `-5`.  
+3. Clicar em **Salvar**.  
 
-**Resultado esperado:** Mensagem: `Preço deve ser maior que zero`.
+**Resultado esperado:** 
+Falha na criação do **Item**; modal permanece aberto; mensagem: `Erro: o preço deve ser maior que zero`
 
 ---
 
@@ -207,36 +241,44 @@
 **Arquivo:** `add-category.spec.ts`
 
 ### CT-M014 — Adicionar Categoria com Nome Válido  
-**Tipo:** Positivo  
+**Tipo:** Positivo 
+**Pré-condições:** Usuário autenticado e página `/auth/menu` carregada. 
 
 **Passos:**  
-1. Abrir modal.  
-2. Nome: `Bebidas`.  
-3. Salvar.  
+1. Clicar em: **Adicionar Categoria**.  
+2. Preencher o **Nome**: `Bebidas`.  
+3. Clicar em **Salvar**.  
 
-**Resultado esperado:** Categoria criada.
+**Resultado esperado:** 
+Categoria criada; mensagem: `Categoria Adicionada`
 
 ---
 
-### CT-M015 — Adicionar Categoria com Nome Único  
-**Tipo:** Positivo  
+### CT-M015 — Adicionar Categoria com números 
+**Tipo:** Positivo
+**Pré-condições:** Usuário autenticado e página `/auth/menu` carregada.   
 
-**Passos:**  
-1. Nome: `Sobremesas`.  
-2. Salvar.  
+**Passos:** 
+1. Clicar em: **Adicionar Categoria**. 
+1. Preencher o **Nome**: `Lanches 2024`
+2. Clicar em **Salvar**.
 
-**Resultado esperado:** Categoria adicionada sem conflitos.
+**Resultado esperado:** 
+Categoria criada; mensagem: `Categoria Adicionada`
 
 ---
 
-### CT-M016 — Adicionar Categoria com Nome Longo  
-**Tipo:** Positivo  
+### CT-M016 — Adicionar Categoria com caracteres especiais
+**Tipo:** Positivo 
+**Pré-condições:** Usuário autenticado e página `/auth/menu` carregada.  
 
-**Passos:**  
-1. Nome longo (máximo permitido).  
-2. Salvar.  
+**Passos:** 
+1. Clicar em: **Adicionar Categoria**. 
+2. Preencher o **Nome**: `Café & Chá`
+3. Clicar em **Salvar**. 
 
-**Resultado esperado:** Criada com sucesso.
+**Resultado esperado:** 
+Categoria criada; mensagem: `Categoria Adicionada`
 
 ---
 
@@ -246,35 +288,29 @@
 
 ### CT-M017 — Nome da Categoria Vazio  
 **Tipo:** Negativo  
+**Pré-condições:** Usuário autenticado e página `/auth/menu` carregada. 
 
 **Passos:**  
-1. Abrir modal.  
+1. Clicar em: **Adicionar Categoria**.  
 2. Deixar nome vazio.  
-3. Salvar.  
+3. Clicar em **Salvar**. 
 
-**Resultado esperado:** Erro: nome obrigatório.
-
----
-
-### CT-M018 — Nome da Categoria com Menos de 3 Caracteres  
-**Tipo:** Negativo  
-
-**Passos:**  
-1. Nome: `Ab`.  
-2. Salvar.  
-
-**Resultado esperado:** Falha: nome deve ter 3+ caracteres.
+**Resultado esperado:** 
+Categoria não é criada; mensagem : `Categoria precisa de nome`
 
 ---
 
-### CT-M019 — Nome da Categoria Duplicado  
-**Tipo:** Negativo  
+### CT-M018 — Nome da Categoria Duplicado  
+**Tipo:** Negativo 
+**Pré-condições:** Usuário autenticado e página `/auth/menu` carregada.  
 
-**Passos:**  
-1. Inserir nome já existente, ex.: `Bebidas`.  
-2. Salvar.  
+**Passos:**
+1. Clicar em: **Adicionar Categoria**.  
+2. Inserir **Nome**: `Categoria Duplicada` 
+3. Clicar em **Salvar**.  
 
-**Resultado esperado:** Erro de duplicação.
+**Resultado esperado:** 
+Categoria não é criada; mensagem : `Erro ao adicionar a categoria`
 
 ---
 
@@ -282,37 +318,43 @@
 
 **Arquivo:** `edit-category-positive.spec.ts`
 
-### CT-M020 — Editar Categoria com Nome Válido  
-**Tipo:** Positivo  
+### CT-M019 — Editar Categoria com Nome Válido  
+**Tipo:** Positivo
+**Pré-condições:** Usuário autenticado - página `/auth/menu` carregada - Ter uma Categoria já criada.  
 
 **Passos:**  
-1. Abrir edição.  
-2. Nome: `Bebidas e Sucos`.  
-3. Salvar.  
+1. Clicar no botão de **Edição** de alguma **Categoria**. 
+2. Altera Nome do item, ex: `Bebidas e Sucos`.  
+3. Clicar em **Salvar**.  
 
-**Resultado esperado:** Categoria atualizada.
+**Resultado esperado:** 
+mensagem: `Categoria atualizada para ""`
 
 ---
 
-### CT-M021 — Editar Categoria com Nome Único  
-**Tipo:** Positivo  
+### CT-M020 — Editar Categoria com Nome Único  
+**Tipo:** Positivo 
+**Pré-condições:** Usuário autenticado - página `/auth/menu` carregada - Ter uma Categoria já criada.   
 
 **Passos:**  
-1. Nome: `Doces`.  
-2. Salvar.  
+1. Clicar no botão de **Edição** de alguma **Categoria**.
+2. Altera o **Nome.  
+3. Clicar em **Salvar**.  
 
-**Resultado esperado:** Atualização realizada.
+**Resultado esperado:** 
+mensagem: `Categoria atualizada para ""`
 
 ---
 
-### CT-M022 — Editar Categoria com Nome Longo  
-**Tipo:** Positivo  
+### CT-M021 — Editar Categoria com Nome Longo  
+**Tipo:** Positivo 
+**Pré-condições:** Usuário autenticado - página `/auth/menu` carregada - Ter uma Categoria já criada.   
 
-**Passos:**  
-1. Nome longo dentro do limite.  
-2. Salvar.  
+**Passos:** 
+1. Clicar no botão de **Edição** de alguma **Categoria**. 
+2. Nome longo dentro do limite.  
+3. Clicar em **Salvar**.  
 
-**Resultado esperado:** Categoria atualizada com sucesso.
-
----
+**Resultado esperado:** 
+mensagem: `Categoria atualizada para ""`
 
